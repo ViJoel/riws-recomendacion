@@ -23,6 +23,12 @@ from surprise import (
 SEED = 311
 DATASET_URL = "https://files.grouplens.org/datasets/movielens/ml-latest-small.zip"
 
+HIST_BINS = 30
+HIST_EDGECOLOR = "white"
+HIST_COLOR = "blue"
+HIST_GRID_ALPHA = 0.3
+HIST_GRID_COLOR = "lightgrey"
+
 print("""
 # =============================================================================
 # EJERCICIO 1
@@ -76,7 +82,6 @@ else:
     ratings_df = pd.read_csv("ml-latest-small/ratings.csv")
 
     print("Dataset cargado correctamente.\n")
-
 
 # Mostrar las primeras filas del DataFrame.
 print(ratings_df.head())
@@ -138,12 +143,6 @@ print("""
 # =============================================================================
 """)
 
-HIST_BINS = 30
-HIST_EDGECOLOR = "white"
-HIST_COLOR = "blue"
-HIST_GRID_ALPHA = 0.3
-HIST_GRID_COLOR = "lightgrey"
-
 # Calcular el número de puntuaciones por usuario.
 ratings_per_user = ratings_df.groupby("userId")["rating"].count()
 
@@ -170,7 +169,7 @@ plt.grid(
 
 print("Mostrando histograma: Número de puntuaciones por usuario...")
 plt.show()
-print("Histograma cerrado.")
+print("Histograma cerrado.\n")
 
 # Histograma del número de puntuaciones por película.
 plt.figure()
@@ -199,6 +198,56 @@ print("""
 # EJERCICIO 5
 # =============================================================================
 """)
+
+# Calcular la media de las puntuaciones por usuario.
+mean_ratings_per_user = ratings_df.groupby("userId")["rating"].mean()
+
+# Calcular la media de las puntuaciones por película.
+mean_ratings_per_movie = ratings_df.groupby("movieId")["rating"].mean()
+
+# Histograma de la media de puntuaciones por usuario.
+plt.figure()
+plt.hist(
+    mean_ratings_per_user,
+    bins=HIST_BINS,
+    edgecolor=HIST_EDGECOLOR,
+    color=HIST_COLOR,
+)
+
+plt.title("Media de puntuaciones por usuario")
+plt.xlabel("Media de puntuaciones")
+plt.ylabel("Número de usuarios")
+plt.grid(
+    axis="y",
+    alpha=HIST_GRID_ALPHA,
+    color=HIST_GRID_COLOR,
+)
+
+print("Mostrando histograma: Media de puntuaciones por usuario...")
+plt.show()
+print("Histograma cerrado.\n")
+
+# Histograma de la media de puntuaciones por película.
+plt.figure()
+plt.hist(
+    mean_ratings_per_movie,
+    bins=HIST_BINS,
+    edgecolor=HIST_EDGECOLOR,
+    color=HIST_COLOR,
+)
+
+plt.title("Media de puntuaciones por película")
+plt.xlabel("Media de puntuaciones")
+plt.ylabel("Número de películas")
+plt.grid(
+    axis="y",
+    alpha=HIST_GRID_ALPHA,
+    color=HIST_GRID_COLOR,
+)
+
+print("Mostrando histograma: Media de puntuaciones por película...")
+plt.show()
+print("Histograma cerrado.")
 
 print("""
 # =============================================================================

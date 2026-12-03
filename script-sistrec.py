@@ -22,7 +22,6 @@ from surprise import (
 
 SEED = 311
 DATASET_URL = "https://files.grouplens.org/datasets/movielens/ml-latest-small.zip"
-DOWNLOAD_DATASET = False
 
 print("""
 # =============================================================================
@@ -41,11 +40,24 @@ print("""
 # =============================================================================
 """)
 
-dataset = None
+# Preguntar al usuario cómo desea cargar el dataset.
+print("¿Cómo deseas obtener el dataset?")
+print("1. Descargar el dataset desde internet.")
+print("2. Cargar el dataset desde el disco.")
 
-if DOWNLOAD_DATASET:
+while True:
+    option = input("Selecciona una opción (1/2): ").strip()
+
+    if option in ("1", "2"):
+        break
+
+    print("Opción no válida. Introduce 1 o 2.")
+
+if option == "1":
 
     # Descargar el dataset.
+    print("\nDescargando dataset...")
+
     response = requests.get(DATASET_URL)
     response.raise_for_status()
 
@@ -54,10 +66,16 @@ if DOWNLOAD_DATASET:
         with archivo.open("ml-latest-small/ratings.csv") as fichero:
             ratings_df = pd.read_csv(fichero)
 
+    print("Dataset descargado y cargado correctamente.\n")
+
 else:
 
     # Cargar el dataset desde el disco.
+    print("\nCargando dataset desde el disco...")
+
     ratings_df = pd.read_csv("ml-latest-small/ratings.csv")
+
+    print("Dataset cargado correctamente.\n")
 
 
 # Mostrar las primeras filas del DataFrame.

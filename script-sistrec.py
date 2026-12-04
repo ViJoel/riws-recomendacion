@@ -65,72 +65,110 @@ plt.rcParams.update(
 )
 
 # =============================================================================
+# FORMATOS PARA LOS PRINTS EN LA TERMINAL
+# =============================================================================
+
+TERMINAL_NORMAL = "\033[0m"
+
+TERMINAL_COLOR_BLUE = "\033[94m"
+TERMINAL_COLOR_GREEN = "\033[92m"
+TERMINAL_COLOR_MAGENTA = "\033[95m"
+TERMINAL_COLOR_RED = "\033[91m"
+TERMINAL_COLOR_YELLOW = "\033[93m"
+
+TERMINAL_STYLE_BOLD = "\033[1m"
+TERMINAL_STYLE_ITALIC = "\033[3m"
+TERMINAL_STYLE_UNDERLINED = "\033[4m"
+
+# =============================================================================
 # EJERCICIOS DE LA PRÁCTICA
 # =============================================================================
 
-print("""
+print(f"""{TERMINAL_COLOR_BLUE}
 # =============================================================================
 # EJERCICIO 1
 # =============================================================================
-""")
+{TERMINAL_NORMAL}""")
 
 # Establecer semilla para hacer el código reproducible.
 print("Semilla:", SEED)
 random.seed(SEED)
 np.random.seed(SEED)
 
-print("""
+print(f"""{TERMINAL_COLOR_BLUE}
 # =============================================================================
 # EJERCICIO 2
 # =============================================================================
-""")
+{TERMINAL_NORMAL}""")
 
 # Preguntar al usuario cómo desea cargar el dataset.
-print("¿Cómo deseas obtener el dataset?")
+print(f"{TERMINAL_STYLE_BOLD}¿Cómo deseas obtener el dataset?{TERMINAL_NORMAL}")
 print("1. Descargar el dataset desde internet.")
 print("2. Cargar el dataset desde el disco.")
 
 while True:
+    print(f"{TERMINAL_COLOR_MAGENTA}", end="")
     option = input("Selecciona una opción (1/2): ").strip()
+    print(f"{TERMINAL_NORMAL}", end="")
 
     if option in ("1", "2"):
         break
 
-    print("Opción no válida. Introduce 1 o 2.")
+    print(
+        f"{TERMINAL_COLOR_RED}"
+        f"Opción no válida. Introduce 1 o 2."
+        f"{TERMINAL_NORMAL}"
+    )
 
 if option == "1":
 
     # Descargar el dataset.
-    print("\nDescargando dataset...")
+    print(f"{TERMINAL_COLOR_YELLOW}\nDescargando dataset...{TERMINAL_NORMAL}")
 
-    response = requests.get(DATASET_URL)
-    response.raise_for_status()
+    try:
+        response = requests.get(DATASET_URL, timeout=10)
+        response.raise_for_status()
+        print(f"{TERMINAL_COLOR_GREEN}Descarga completada.{TERMINAL_NORMAL}")
+
+    except requests.exceptions.RequestException:
+        print(
+            f"{TERMINAL_COLOR_RED}"
+            f"El servidor no responde. Excepción:"
+            f"{TERMINAL_NORMAL}"
+        )
+        raise
 
     # Abrir el archivo ZIP y cargar ratings.csv.
     with zipfile.ZipFile(BytesIO(response.content)) as archivo:
+        print(f"{TERMINAL_COLOR_GREEN}ZIP abierto correctamente.{TERMINAL_NORMAL}")
+
         with archivo.open("ml-latest-small/ratings.csv") as fichero:
             ratings_df = pd.read_csv(fichero)
-
-    print("Dataset descargado y cargado correctamente.\n")
+            print(
+                f"{TERMINAL_COLOR_GREEN}CSV cargado correctamente.\n{TERMINAL_NORMAL}"
+            )
 
 else:
 
     # Cargar el dataset desde el disco.
-    print("\nCargando dataset desde el disco...")
+    print(
+        f"{TERMINAL_COLOR_YELLOW}\nCargando dataset desde el disco...{TERMINAL_NORMAL}"
+    )
 
     ratings_df = pd.read_csv("ml-latest-small/ratings.csv")
 
-    print("Dataset cargado correctamente.\n")
+    print(f"{TERMINAL_COLOR_GREEN}Dataset cargado correctamente.\n{TERMINAL_NORMAL}")
 
 # Mostrar las primeras filas del DataFrame.
+print(f"{TERMINAL_STYLE_BOLD}Primeras filas del DataFrame:{TERMINAL_NORMAL}")
 print(ratings_df.head())
 
 # Comprobar si existen valores NA.
-print("\nValores NA:")
+print(f"{TERMINAL_STYLE_BOLD}\nValores NA:{TERMINAL_NORMAL}")
 print(ratings_df.isna().sum())
 
 # Comprobar si existen muestras duplicadas.
-print("\nMuestras duplicadas:")
+print(f"{TERMINAL_STYLE_BOLD}\nMuestras duplicadas:{TERMINAL_NORMAL}")
 print(ratings_df.duplicated().sum())
 
 # Eliminar filas con valores NA y muestras duplicadas.
@@ -138,17 +176,17 @@ ratings_df = ratings_df.dropna()
 ratings_df = ratings_df.drop_duplicates()
 
 # Exploración inicial del dataset.
-print("\nExploración inicial:")
+print(f"{TERMINAL_STYLE_BOLD}\nExploración inicial:{TERMINAL_NORMAL}")
 
 print("Número de usuarios:", ratings_df["userId"].nunique())
 print("Número de películas:", ratings_df["movieId"].nunique())
 print("Número de puntuaciones:", len(ratings_df))
 
-print("""
+print(f"""{TERMINAL_COLOR_BLUE}
 # =============================================================================
 # EJERCICIO 3
 # =============================================================================
-""")
+{TERMINAL_NORMAL}""")
 
 # Contar el número de puntuaciones por película.
 ratings_per_movie = ratings_df.groupby("movieId")["rating"].count()
@@ -159,7 +197,11 @@ movies_to_keep = ratings_per_movie[ratings_per_movie >= 5].index
 # Filtrar el DataFrame.
 ratings_df = ratings_df[ratings_df["movieId"].isin(movies_to_keep)]
 
-print("Después de eliminar películas con menos de 5 puntuaciones:")
+print(
+    f"{TERMINAL_STYLE_BOLD}"
+    f"Después de eliminar películas con menos de 5 puntuaciones:"
+    f"{TERMINAL_NORMAL}"
+)
 print("Número de películas:", ratings_df["movieId"].nunique())
 
 # Contar el número de puntuaciones por usuario.
@@ -171,16 +213,20 @@ users_to_keep = ratings_per_user[ratings_per_user >= 15].index
 # Filtrar el DataFrame.
 ratings_df = ratings_df[ratings_df["userId"].isin(users_to_keep)]
 
-print("\nDespués de eliminar usuarios con menos de 15 puntuaciones:")
+print(
+    f"{TERMINAL_STYLE_BOLD}"
+    f"\nDespués de eliminar usuarios con menos de 15 puntuaciones:"
+    f"{TERMINAL_NORMAL}"
+)
 print("Número de usuarios:", ratings_df["userId"].nunique())
 print("Número de películas:", ratings_df["movieId"].nunique())
 print("Número de puntuaciones:", len(ratings_df))
 
-print("""
+print(f"""{TERMINAL_COLOR_BLUE}
 # =============================================================================
 # EJERCICIO 4
 # =============================================================================
-""")
+{TERMINAL_NORMAL}""")
 
 # Calcular el número de puntuaciones por usuario.
 ratings_per_user = ratings_df.groupby("userId")["rating"].count()
@@ -226,11 +272,11 @@ print("Mostrando histograma: Número de puntuaciones por película...")
 plt.show()
 print("Histograma cerrado.")
 
-print("""
+print(f"""{TERMINAL_COLOR_BLUE}
 # =============================================================================
 # EJERCICIO 5
 # =============================================================================
-""")
+{TERMINAL_NORMAL}""")
 
 # Calcular la media de las puntuaciones por usuario.
 mean_ratings_per_user = ratings_df.groupby("userId")["rating"].mean()
@@ -276,11 +322,11 @@ print("Mostrando histograma: Media de puntuaciones por película...")
 plt.show()
 print("Histograma cerrado.")
 
-print("""
+print(f"""{TERMINAL_COLOR_BLUE}
 # =============================================================================
 # EJERCICIO 6
 # =============================================================================
-""")
+{TERMINAL_NORMAL}""")
 
 # Contar el número de veces que aparece cada puntuación.
 ratings_distribution = ratings_df["rating"].value_counts().sort_index()
@@ -308,11 +354,11 @@ print("Mostrando diagrama de barras: Distribución de las puntuaciones...")
 plt.show()
 print("Diagrama de barras cerrado.")
 
-print("""
+print(f"""{TERMINAL_COLOR_BLUE}
 # =============================================================================
 # EJERCICIO 7
 # =============================================================================
-""")
+{TERMINAL_NORMAL}""")
 
 # -----------------------------------------------------------------------------
 # Preparación del dataset de Surprise
@@ -388,7 +434,11 @@ grid_results = []
 # Ejecutar el Grid Search en cada fold externo.
 for fold_index, (train_ratings, test_ratings) in enumerate(folds, start=1):
 
-    print(f"\nGrid Search del fold {fold_index}...")
+    print(
+        f"{TERMINAL_COLOR_YELLOW}"
+        f"\nGrid Search del fold {fold_index}..."
+        f"{TERMINAL_NORMAL}"
+    )
 
     # Crear una copia del dataset y asignar las puntuaciones de entrenamiento.
     train_data = copy.deepcopy(data)
@@ -464,9 +514,16 @@ best_knn_params = {
     },
 }
 
-print("\nMejor configuración global de KNNBasic:")
-print(best_knn_params)
-print("MAE medio:", global_mean_mae[best_params_key])
+print(
+    f"{TERMINAL_STYLE_BOLD}"
+    f"\nMejor configuración global de KNNBasic:"
+    f"{TERMINAL_NORMAL}",
+    best_knn_params,
+)
+print(
+    f"{TERMINAL_STYLE_BOLD}MAE medio:{TERMINAL_NORMAL}",
+    global_mean_mae[best_params_key],
+)
 
 
 # -----------------------------------------------------------------------------
@@ -484,7 +541,11 @@ mae_results = {
 # Evaluar los algoritmos en cada fold externo.
 for fold_index, (train_ratings, test_ratings) in enumerate(folds, start=1):
 
-    print(f"\nEvaluación del fold {fold_index}...")
+    print(
+        f"{TERMINAL_COLOR_YELLOW}"
+        f"\nEvaluación del fold {fold_index}..."
+        f"{TERMINAL_NORMAL}"
+    )
 
     # Crear el conjunto de entrenamiento.
     train_data = copy.deepcopy(data)
@@ -537,7 +598,7 @@ for fold_index, (train_ratings, test_ratings) in enumerate(folds, start=1):
 # Resultados finales
 # -----------------------------------------------------------------------------
 
-print("\nMAE medio de los cinco folds:")
+print(f"{TERMINAL_STYLE_BOLD}\nMAE medio de los cinco folds:{TERMINAL_NORMAL}")
 
 for name, scores in mae_results.items():
 
@@ -547,11 +608,11 @@ for name, scores in mae_results.items():
         f"(desviación típica: {np.std(scores):.4f})"
     )
 
-print("""
+print(f"""{TERMINAL_COLOR_BLUE}
 # =============================================================================
 # EJERCICIO 8
 # =============================================================================
-""")
+{TERMINAL_NORMAL}""")
 
 # -----------------------------------------------------------------------------
 # Configuración de las métricas de recomendación
@@ -623,7 +684,11 @@ recall_results = {name: {k: [] for k in K_VALUES} for name in mae_results}
 # Evaluar los algoritmos usando los mismos folds del ejercicio 7.
 for fold_index, (train_ratings, test_ratings) in enumerate(folds, start=1):
 
-    print(f"Evaluación de recomendación del fold {fold_index}...")
+    print(
+        f"{TERMINAL_COLOR_YELLOW}"
+        f"Evaluación de recomendación del fold {fold_index}..."
+        f"{TERMINAL_NORMAL}"
+    )
 
     # Crear el conjunto de entrenamiento.
     train_data = copy.deepcopy(data)
@@ -691,11 +756,15 @@ mean_recall = {
 }
 
 # Mostrar los resultados.
-print("\nResultados medios de precision y recall:")
+print(
+    f"{TERMINAL_STYLE_UNDERLINED}"
+    f"\nResultados medios de precision y recall:"
+    f"{TERMINAL_NORMAL}"
+)
 
 for name in mean_precision:
 
-    print(f"\n{name}:")
+    print(f"{TERMINAL_STYLE_BOLD}\n{name}:{TERMINAL_NORMAL}")
 
     for k in K_VALUES:
 
@@ -751,14 +820,14 @@ print("\nMostrando gráfica: Curvas precision-recall...")
 plt.show()
 print("Gráfica cerrada.")
 
-print("""
+print(f"""{TERMINAL_COLOR_BLUE}
 # =============================================================================
 # EJERCICIO 9
 # =============================================================================
-""")
+{TERMINAL_NORMAL}""")
 
-print("""
+print(f"""{TERMINAL_COLOR_BLUE}
 # =============================================================================
 # EJERCICIO 10
 # =============================================================================
-""")
+{TERMINAL_NORMAL}""")

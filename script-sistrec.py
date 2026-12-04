@@ -5,6 +5,7 @@
 import copy
 import random
 import zipfile
+from collections import defaultdict
 from io import BytesIO
 
 import matplotlib.pyplot as plt
@@ -378,6 +379,7 @@ param_grid = {
         "name": ["cosine"],
         "min_support": [1, 2, 5],
     },
+    "verbose": [False],
 }
 
 # Almacenar los resultados de las búsquedas internas.
@@ -548,6 +550,202 @@ print("""
 # EJERCICIO 8
 # =============================================================================
 """)
+
+# -----------------------------------------------------------------------------
+# Configuración de las métricas de recomendación
+# -----------------------------------------------------------------------------
+
+# Tamaños de las listas de recomendación.
+K_VALUES = [1, 2, 5, 10]
+
+# Umbral para considerar relevante una película.
+RELEVANCE_THRESHOLD = 4
+
+
+# -----------------------------------------------------------------------------
+# Función para calcular precision y recall
+# -----------------------------------------------------------------------------
+
+
+def precision_recall_at_k(predictions, k=10, threshold=4):
+
+    # Agrupar las predicciones por usuario.
+    user_est_true = defaultdict(list)
+
+    for prediction in predictions:
+        uid, _, true_rating, estimated_rating, _ = prediction
+        user_est_true[uid].append((estimated_rating, true_rating))
+
+    precisions = {}
+    recalls = {}
+
+    # Calcular precision y recall para cada usuario.
+    for uid, user_ratings in user_est_true.items():
+
+        # Ordenar las películas por puntuación estimada, de mayor a menor.
+        user_ratings.sort(key=lambda x: x[0], reverse=True)
+
+        # Número de películas relevantes en el conjunto de test.
+        n_relevant = sum(true_rating >= threshold for _, true_rating in user_ratings)
+
+        # Número de películas recomendadas entre las k primeras.
+        n_recommended = sum(
+            estimated_rating >= threshold for estimated_rating, _ in user_ratings[:k]
+        )
+
+        # Número de películas relevantes que también han sido recomendadas.
+        n_relevant_and_recommended = sum(
+            true_rating >= threshold and estimated_rating >= threshold
+            for estimated_rating, true_rating in user_ratings[:k]
+        )
+
+        # Calcular precision y recall evitando divisiones entre cero.
+        precisions[uid] = (
+            n_relevant_and_recommended / n_recommended if n_recommended != 0 else 0
+        )
+
+        recalls[uid] = n_relevant_and_recommended / n_relevant if n_relevant != 0 else 0
+
+    return precisions, recalls
+
+
+# -----------------------------------------------------------------------------
+# Evaluación de los algoritmos en los cinco folds externos
+# -----------------------------------------------------------------------------
+
+# Almacenar precision y recall para cada algoritmo y tamaño de lista.
+precision_results = {name: {k: [] for k in K_VALUES} for name in mae_results}
+
+recall_results = {name: {k: [] for k in K_VALUES} for name in mae_results}
+
+# Evaluar los algoritmos usando los mismos folds del ejercicio 7.
+for fold_index, (train_ratings, test_ratings) in enumerate(folds, start=1):
+
+    print(f"\nEvaluación de recomendación del fold {fold_index}")
+
+    # Crear el conjunto de entrenamiento.
+    train_data = copy.deepcopy(data)
+    train_data.raw_ratings = train_ratings
+    trainset = train_data.build_full_trainset()
+
+    # Crear el conjunto de test.
+    test_data = copy.deepcopy(data)
+    test_data.raw_ratings = test_ratings
+    testset = test_data.construct_testset(raw_testset=test_ratings)
+
+    # Definir los mismos cuatro algoritmos del ejercicio 7.
+    algorithms = {
+        "NormalPredictor": NormalPredictor(),
+        "SVD": SVD(),
+        "KNNBasic optimizado": KNNBasic(
+            k=best_k,
+            min_k=best_min_k,
+            sim_options={
+                "name": best_similarity,
+                "min_support": best_min_support,
+            },
+        ),
+        "KNNBasic coseno": KNNBasic(
+            sim_options={
+                "name": "cosine",
+            },
+        ),
+    }
+
+    # Entrenar cada algoritmo y obtener sus predicciones.
+    for name, algorithm in algorithms.items():
+
+        algorithm.fit(trainset)
+        predictions = algorithm.test(testset)
+
+        # Calcular precision y recall para cada tamaño de lista.
+        for k in K_VALUES:
+
+            precisions, recalls = precision_recall_at_k(
+                predictions,
+                k=k,
+                threshold=RELEVANCE_THRESHOLD,
+            )
+
+            # Acumular las métricas de todos los usuarios del fold.
+            precision_results[name][k].extend(precisions.values())
+            recall_results[name][k].extend(recalls.values())
+
+
+# -----------------------------------------------------------------------------
+# Calcular las métricas medias
+# -----------------------------------------------------------------------------
+
+mean_precision = {
+    name: {k: np.mean(scores) for k, scores in results.items()}
+    for name, results in precision_results.items()
+}
+
+mean_recall = {
+    name: {k: np.mean(scores) for k, scores in results.items()}
+    for name, results in recall_results.items()
+}
+
+# Mostrar los resultados.
+print("\nResultados medios de precision y recall:")
+
+for name in mean_precision:
+
+    print(f"\n{name}:")
+
+    for k in K_VALUES:
+
+        print(
+            f"k = {k}: "
+            f"Precision = {mean_precision[name][k]:.4f}, "
+            f"Recall = {mean_recall[name][k]:.4f}"
+        )
+
+
+# -----------------------------------------------------------------------------
+# Gráfica de las curvas precision-recall
+# -----------------------------------------------------------------------------
+
+plt.figure()
+
+for name in mean_precision:
+
+    # Obtener los valores medios de recall y precision.
+    recall_values = [mean_recall[name][k] for k in K_VALUES]
+
+    precision_values = [mean_precision[name][k] for k in K_VALUES]
+
+    # Dibujar la curva del algoritmo.
+    plt.plot(
+        recall_values,
+        precision_values,
+        marker="o",
+        label=name,
+    )
+
+    # Identificar cada punto con el tamaño de lista correspondiente.
+    for k, recall, precision in zip(
+        K_VALUES,
+        recall_values,
+        precision_values,
+    ):
+
+        plt.annotate(
+            f"k={k}",
+            (recall, precision),
+            xytext=(5, 5),
+            textcoords="offset points",
+        )
+
+plt.title("Curvas precision-recall")
+plt.xlabel("Recall")
+plt.ylabel("Precision")
+plt.legend()
+plt.grid()
+
+print("\nMostrando gráfica: Curvas precision-recall...")
+plt.show()
+print("Gráfica cerrada.")
 
 print("""
 # =============================================================================

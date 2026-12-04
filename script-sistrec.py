@@ -484,7 +484,7 @@ mae_results = {
 # Evaluar los algoritmos en cada fold externo.
 for fold_index, (train_ratings, test_ratings) in enumerate(folds, start=1):
 
-    print(f"\nEvaluación del fold {fold_index}")
+    print(f"\nEvaluación del fold {fold_index}...")
 
     # Crear el conjunto de entrenamiento.
     train_data = copy.deepcopy(data)
@@ -507,11 +507,13 @@ for fold_index, (train_ratings, test_ratings) in enumerate(folds, start=1):
                 "name": best_similarity,
                 "min_support": best_min_support,
             },
+            verbose=False,
         ),
         "KNNBasic coseno": KNNBasic(
             sim_options={
                 "name": "cosine",
             },
+            verbose=False,
         ),
     }
 
@@ -621,7 +623,7 @@ recall_results = {name: {k: [] for k in K_VALUES} for name in mae_results}
 # Evaluar los algoritmos usando los mismos folds del ejercicio 7.
 for fold_index, (train_ratings, test_ratings) in enumerate(folds, start=1):
 
-    print(f"\nEvaluación de recomendación del fold {fold_index}")
+    print(f"Evaluación de recomendación del fold {fold_index}...")
 
     # Crear el conjunto de entrenamiento.
     train_data = copy.deepcopy(data)
@@ -644,11 +646,13 @@ for fold_index, (train_ratings, test_ratings) in enumerate(folds, start=1):
                 "name": best_similarity,
                 "min_support": best_min_support,
             },
+            verbose=False,
         ),
         "KNNBasic coseno": KNNBasic(
             sim_options={
                 "name": "cosine",
             },
+            verbose=False,
         ),
     }
 

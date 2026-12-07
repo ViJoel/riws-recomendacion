@@ -3,6 +3,7 @@
 # =============================================================================
 
 import copy
+import os
 import random
 import zipfile
 from collections import defaultdict
@@ -32,6 +33,12 @@ DATASET_URL = "https://files.grouplens.org/datasets/movielens/ml-latest-small.zi
 # =============================================================================
 # CONFIGURACIÓN DE MATPLOTLIB
 # =============================================================================
+
+# Crear carpeta para almacenar las gráficas.
+os.makedirs(
+    "images",
+    exist_ok=True,
+)
 
 FIGURE_FACECOLOR = "#252830"
 GCA_FACECOLOR = "#30343F"
@@ -249,9 +256,11 @@ plt.xlabel("Número de puntuaciones")
 plt.ylabel("Número de usuarios")
 plt.grid(axis="y")
 
-print("Mostrando histograma: Número de puntuaciones por usuario...")
-plt.show()
-print("Histograma cerrado.\n")
+print("Histograma: Número de puntuaciones por usuario")
+print(f"{TERMINAL_COLOR_YELLOW}Guardando...{TERMINAL_NORMAL}")
+plt.savefig("images/4-1_Numero-de-puntuaciones-por-usuario.png")
+plt.close()
+print(f"{TERMINAL_COLOR_GREEN}Guardado.\n{TERMINAL_NORMAL}")
 
 # Histograma del número de puntuaciones por película.
 plt.figure()
@@ -268,9 +277,11 @@ plt.xlabel("Número de puntuaciones")
 plt.ylabel("Número de películas")
 plt.grid(axis="y")
 
-print("Mostrando histograma: Número de puntuaciones por película...")
-plt.show()
-print("Histograma cerrado.")
+print("Histograma: Número de puntuaciones por película")
+print(f"{TERMINAL_COLOR_YELLOW}Guardando...{TERMINAL_NORMAL}")
+plt.savefig("images/4-2_Numero-de-puntuaciones-por-pelicula.png")
+plt.close()
+print(f"{TERMINAL_COLOR_GREEN}Guardado.{TERMINAL_NORMAL}")
 
 print(f"""{TERMINAL_COLOR_BLUE}
 # =============================================================================
@@ -299,9 +310,11 @@ plt.xlabel("Media de puntuaciones")
 plt.ylabel("Número de usuarios")
 plt.grid(axis="y")
 
-print("Mostrando histograma: Media de puntuaciones por usuario...")
-plt.show()
-print("Histograma cerrado.\n")
+print("Histograma: Media de puntuaciones por usuario")
+print(f"{TERMINAL_COLOR_YELLOW}Guardando...{TERMINAL_NORMAL}")
+plt.savefig("images/5-1_Media-de-puntuaciones-por-usuario.png")
+plt.close()
+print(f"{TERMINAL_COLOR_GREEN}Guardado.\n{TERMINAL_NORMAL}")
 
 # Histograma de la media de puntuaciones por película.
 plt.figure()
@@ -318,9 +331,11 @@ plt.xlabel("Media de puntuaciones")
 plt.ylabel("Número de películas")
 plt.grid(axis="y")
 
-print("Mostrando histograma: Media de puntuaciones por película...")
-plt.show()
-print("Histograma cerrado.")
+print("Histograma: Media de puntuaciones por película")
+print(f"{TERMINAL_COLOR_YELLOW}Guardando...{TERMINAL_NORMAL}")
+plt.savefig("images/5-2_Media-de-puntuaciones-por-pelicula.png")
+plt.close()
+print(f"{TERMINAL_COLOR_GREEN}Guardado.{TERMINAL_NORMAL}")
 
 print(f"""{TERMINAL_COLOR_BLUE}
 # =============================================================================
@@ -350,9 +365,11 @@ plt.xticks(
 )
 plt.grid(axis="y")
 
-print("Mostrando diagrama de barras: Distribución de las puntuaciones...")
-plt.show()
-print("Diagrama de barras cerrado.")
+print("Diagrama de barras: Distribución de las puntuaciones")
+print(f"{TERMINAL_COLOR_YELLOW}Guardando...{TERMINAL_NORMAL}")
+plt.savefig("images/6_Distribucion-de-las-puntuaciones.png")
+plt.close()
+print(f"{TERMINAL_COLOR_GREEN}Guardado.{TERMINAL_NORMAL}")
 
 print(f"""{TERMINAL_COLOR_BLUE}
 # =============================================================================
@@ -816,9 +833,11 @@ plt.ylabel("Precision")
 plt.legend()
 plt.grid()
 
-print("\nMostrando gráfica: Curvas precision-recall...")
-plt.show()
-print("Gráfica cerrada.")
+print("\nGráfica: Curvas precision-recall")
+print(f"{TERMINAL_COLOR_YELLOW}Guardando...{TERMINAL_NORMAL}")
+plt.savefig("images/8_Curvas-precision-recall.png")
+plt.close()
+print(f"{TERMINAL_COLOR_GREEN}Guardada.{TERMINAL_NORMAL}")
 
 print(f"""{TERMINAL_COLOR_BLUE}
 # =============================================================================
@@ -829,5 +848,16 @@ print(f"""{TERMINAL_COLOR_BLUE}
 print(f"""{TERMINAL_COLOR_BLUE}
 # =============================================================================
 # EJERCICIO 10
+# =============================================================================
+{TERMINAL_NORMAL}""")
+
+print(f"""{TERMINAL_COLOR_YELLOW}{TERMINAL_STYLE_BOLD}
+# =============================================================================
+# ¡AVISO!
+# =============================================================================
+{TERMINAL_NORMAL}{TERMINAL_COLOR_YELLOW}
+Todas las gráficas generadas durante la ejecución del programa se han guardado
+en siguiente la carpeta: ./images/
+{TERMINAL_STYLE_BOLD}
 # =============================================================================
 {TERMINAL_NORMAL}""")

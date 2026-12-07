@@ -1,0 +1,210 @@
+(.venv) usuario$ python script-sistrec.py 
+
+# =============================================================================
+# EJERCICIO 1
+# =============================================================================
+
+Semilla: 311
+
+# =============================================================================
+# EJERCICIO 2
+# =============================================================================
+
+¿Cómo deseas obtener el dataset?
+1. Descargar el dataset desde internet.
+2. Cargar el dataset desde el disco.
+Selecciona una opción (1/2): 2
+
+Cargando dataset desde el disco...
+Dataset cargado correctamente.
+
+Primeras filas del DataFrame:
+   userId  movieId  rating  timestamp
+0       1        1     4.0  964982703
+1       1        3     4.0  964981247
+2       1        6     4.0  964982224
+3       1       47     5.0  964983815
+4       1       50     5.0  964982931
+
+Valores NA:
+userId       0
+movieId      0
+rating       0
+timestamp    0
+dtype: int64
+
+Muestras duplicadas:
+0
+
+Exploración inicial:
+Número de usuarios: 610
+Número de películas: 9724
+Número de puntuaciones: 100836
+
+# =============================================================================
+# EJERCICIO 3
+# =============================================================================
+
+Después de eliminar películas con menos de 5 puntuaciones:
+Número de películas: 3650
+
+Después de eliminar usuarios con menos de 15 puntuaciones:
+Número de usuarios: 609
+Número de películas: 3650
+Número de puntuaciones: 90262
+
+# =============================================================================
+# EJERCICIO 4
+# =============================================================================
+
+Histograma: Número de puntuaciones por usuario
+Guardando...
+Guardado.
+
+Histograma: Número de puntuaciones por película
+Guardando...
+Guardado.
+
+# =============================================================================
+# EJERCICIO 5
+# =============================================================================
+
+Histograma: Media de puntuaciones por usuario
+Guardando...
+Guardado.
+
+Histograma: Media de puntuaciones por película
+Guardando...
+Guardado.
+
+# =============================================================================
+# EJERCICIO 6
+# =============================================================================
+
+Diagrama de barras: Distribución de las puntuaciones
+Guardando...
+Guardado.
+
+# =============================================================================
+# EJERCICIO 7
+# =============================================================================
+
+Número de folds externos: 5
+
+Grid Search del fold 1...
+Mejores hiperparámetros: {'k': 40, 'min_k': 2, 'sim_options': {'name': 'cosine', 'min_support': 2, 'user_based': True}, 'verbose': False}
+MAE medio de validación: 0.7399221916648994
+
+Grid Search del fold 2...
+Mejores hiperparámetros: {'k': 20, 'min_k': 2, 'sim_options': {'name': 'cosine', 'min_support': 2, 'user_based': True}, 'verbose': False}
+MAE medio de validación: 0.7415712274061619
+
+Grid Search del fold 3...
+Mejores hiperparámetros: {'k': 20, 'min_k': 2, 'sim_options': {'name': 'cosine', 'min_support': 2, 'user_based': True}, 'verbose': False}
+MAE medio de validación: 0.7445724788843139
+
+Grid Search del fold 4...
+Mejores hiperparámetros: {'k': 20, 'min_k': 2, 'sim_options': {'name': 'cosine', 'min_support': 2, 'user_based': True}, 'verbose': False}
+MAE medio de validación: 0.7442059176906183
+
+Grid Search del fold 5...
+Mejores hiperparámetros: {'k': 20, 'min_k': 2, 'sim_options': {'name': 'cosine', 'min_support': 2, 'user_based': True}, 'verbose': False}
+MAE medio de validación: 0.7448356202931184
+
+Mejor configuración global de KNNBasic: {'k': 20, 'min_k': 2, 'sim_options': {'name': 'cosine', 'min_support': 2}}
+MAE medio: 0.7430332062501331
+
+Evaluación del fold 1...
+NormalPredictor: MAE = 1.1278
+SVD: MAE = 0.6650
+KNNBasic optimizado: MAE = 0.7389
+KNNBasic coseno: MAE = 0.7390
+
+Evaluación del fold 2...
+NormalPredictor: MAE = 1.1085
+SVD: MAE = 0.6581
+KNNBasic optimizado: MAE = 0.7276
+KNNBasic coseno: MAE = 0.7294
+
+Evaluación del fold 3...
+NormalPredictor: MAE = 1.1240
+SVD: MAE = 0.6617
+KNNBasic optimizado: MAE = 0.7294
+KNNBasic coseno: MAE = 0.7303
+
+Evaluación del fold 4...
+NormalPredictor: MAE = 1.1228
+SVD: MAE = 0.6560
+KNNBasic optimizado: MAE = 0.7272
+KNNBasic coseno: MAE = 0.7280
+
+Evaluación del fold 5...
+NormalPredictor: MAE = 1.1198
+SVD: MAE = 0.6534
+KNNBasic optimizado: MAE = 0.7250
+KNNBasic coseno: MAE = 0.7263
+
+MAE medio de los cinco folds:
+NormalPredictor: 1.1206 (desviación típica: 0.0066)
+SVD: 0.6588 (desviación típica: 0.0041)
+KNNBasic optimizado: 0.7296 (desviación típica: 0.0049)
+KNNBasic coseno: 0.7306 (desviación típica: 0.0044)
+
+# =============================================================================
+# EJERCICIO 8
+# =============================================================================
+
+Evaluación de recomendación del fold 1...
+Evaluación de recomendación del fold 2...
+Evaluación de recomendación del fold 3...
+Evaluación de recomendación del fold 4...
+Evaluación de recomendación del fold 5...
+
+Resultados medios de precision y recall:
+
+NormalPredictor:
+k = 1: Precision = 0.5322, Recall = 0.0839
+k = 2: Precision = 0.5385, Recall = 0.1461
+k = 5: Precision = 0.5364, Recall = 0.2326
+k = 10: Precision = 0.5356, Recall = 0.2779
+
+SVD:
+k = 1: Precision = 0.6029, Recall = 0.0869
+k = 2: Precision = 0.5968, Recall = 0.1433
+k = 5: Precision = 0.5897, Recall = 0.2382
+k = 10: Precision = 0.5833, Recall = 0.2949
+
+KNNBasic optimizado:
+k = 1: Precision = 0.7061, Recall = 0.1103
+k = 2: Precision = 0.6949, Recall = 0.1817
+k = 5: Precision = 0.6794, Recall = 0.2867
+k = 10: Precision = 0.6689, Recall = 0.3504
+
+KNNBasic coseno:
+k = 1: Precision = 0.6926, Recall = 0.1041
+k = 2: Precision = 0.6836, Recall = 0.1729
+k = 5: Precision = 0.6645, Recall = 0.2661
+k = 10: Precision = 0.6552, Recall = 0.3210
+
+Gráfica: Curvas precision-recall
+Guardando...
+Guardada.
+
+# =============================================================================
+# EJERCICIO 9
+# =============================================================================
+
+
+# =============================================================================
+# EJERCICIO 10
+# =============================================================================
+
+
+# =============================================================================
+# ¡AVISO!
+# =============================================================================
+
+Todas las gráficas generadas durante la ejecución del programa se han guardado
+en siguiente la carpeta: ./images/
+
+# =============================================================================

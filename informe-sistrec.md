@@ -7,6 +7,53 @@
 
 ## Índice
 
+- [Informe](#informe)
+  - [Índice](#índice)
+  - [Entorno y ejecución](#entorno-y-ejecución)
+  - [Ejercicio 1](#ejercicio-1)
+  - [Ejercicio 2](#ejercicio-2)
+  - [Ejercicio 3](#ejercicio-3)
+  - [Ejercicio 4](#ejercicio-4)
+  - [Ejercicio 5](#ejercicio-5)
+  - [Ejercicio 6](#ejercicio-6)
+  - [Ejercicio 7](#ejercicio-7)
+  - [Ejercicio 8](#ejercicio-8)
+  - [Ejercicio 9](#ejercicio-9)
+  - [Ejercicio 10](#ejercicio-10)
+
+## Entorno y ejecución
+
+> [!WARNING]
+> El proyecto se ha desarrollado y probado en **Linux Mint Cinnamon** ([link](https://linuxmint.com/)) con **Python 3.14.10** ([link](https://www.python.org/downloads/release/python-31410/)).
+
+1. Crear un entorno virtual de python y activarlo.
+
+    ```bash
+    python3 -m venv .venv
+    ```
+
+    ```bash
+    source .venv/bin/activate
+    ```
+
+2. Actualizar pip:
+
+   ```bash
+   pip install --upgrade pip
+   ```
+
+3. Instalar las librerías:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. Ejecutar script:
+
+   ```bash
+   python script-sistrec.py
+   ```
+
 ## Ejercicio 1
 
 Establecemos una semilla mediante la macro `SEED` para que todo el código sea reproducible y la aplicamos a las funciones generadoras de valores aleatorios.
@@ -149,4 +196,4 @@ Nos hemos apoyado en **ChatGPT** durante la realización de esta práctica en tr
 
 - **Interpretación de los resultados:** comprender los conceptos relacionados con los sistemas de recomendación, interpretar las métricas obtenidas y aplicarlas para comparar los distintos algoritmos.
 
-El código se ha ejecutado en Python y los resultados incluidos en el informe proceden de su ejecución.
+Los resultados incluidos en el informe proceden de la ejecución del código.

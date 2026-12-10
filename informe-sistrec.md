@@ -9,6 +9,7 @@
 
 - [Informe](#informe)
   - [Índice](#índice)
+  - [Estructura del proyecto](#estructura-del-proyecto)
   - [Entorno y ejecución](#entorno-y-ejecución)
   - [Ejercicio 1](#ejercicio-1)
   - [Ejercicio 2](#ejercicio-2)
@@ -20,6 +21,32 @@
   - [Ejercicio 8](#ejercicio-8)
   - [Ejercicio 9](#ejercicio-9)
   - [Ejercicio 10](#ejercicio-10)
+
+## Estructura del proyecto
+
+```
+.
+├── images
+│   └── *.png
+├── informe-sistrec.pdf
+├── ml-latest-small
+│   ├── links.csv
+│   ├── movies.csv
+│   ├── ratings.csv
+│   ├── README.txt
+│   └── tags.csv
+├── ml-latest-small.zip
+├── requirements.txt
+└── script-sistrec.py
+```
+
+> [!IMPORTANT]
+>
+> - La carpeta `images` contiene las gráficas, histogramas, etc. generadas por el script. Esta carpeta es **autogenerada**.
+> - El archivo `requirements.txt` contiene todas las librerías utilizadas para permitir la reproducción total del entorno.
+
+> [!WARNING]
+> El script de python `script-sistrec.py` coge los datos de los cvs dentro de la carpeta `ml-latest-small`. Es **obligatorio** respetar la estructura de carpetas para que funcione.
 
 ## Entorno y ejecución
 

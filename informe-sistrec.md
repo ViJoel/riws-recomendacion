@@ -56,7 +56,7 @@
 
 ## Ejercicio 1
 
-Establecemos una semilla mediante la macro `SEED` para que todo el código sea reproducible y la aplicamos a las funciones generadoras de valores aleatorios.
+Establecemos una semilla mediante la macro `SEED` para que todo el código sea reproducible y la aplicamos a las funciones generadoras de valores aleatorios. En nuestro caso hemos establecido su valor en 311.
 
 ## Ejercicio 2
 
@@ -190,10 +190,10 @@ En definitiva, **SVD es el algoritmo más adecuado para predecir puntuaciones, m
 
 Nos hemos apoyado en **ChatGPT** durante la realización de esta práctica en tres aspectos principales:
 
-- **Elaboración del código:** como no teníamos experiencia previa trabajando con los algoritmos y las librerías utilizadas, nos hemos apoyado en la IA para comprender su funcionamiento y desarrollar el código necesario para realizar los ejercicios.
+- **Código:** como no teníamos experiencia previa trabajando con los algoritmos y las librerías utilizadas, nos hemos apoyado en la IA para comprender su funcionamiento y desarrollar el código necesario para realizar los ejercicios. Ayudándonos en el proceso de debugging y en la organizacion del código.
 
-- **Elaboración del informe:** mejorar y perfeccionar la redacción de los textos, buscando que las explicaciones fueran claras y adecuadas a los resultados obtenidos.
+- **Elaboración del informe:** mejorar y perfeccionar la redacción de los textos, buscando que las explicaciones fueran claras y adecuadas a los resultados obtenidos. Evitando así faltas de ortografía y obteniendo una explicación más clara de los resultados.
 
-- **Interpretación de los resultados:** comprender los conceptos relacionados con los sistemas de recomendación, interpretar las métricas obtenidas y aplicarlas para comparar los distintos algoritmos.
+- **Interpretación de los resultados:** comprender los conceptos relacionados con los sistemas de recomendación, interpretar las métricas obtenidas y aplicarlas para comparar los distintos algoritmos. Además de ampliación de la teoría aprendida en clase y su mejor entendimiento.
 
 Los resultados incluidos en el informe proceden de la ejecución del código.
